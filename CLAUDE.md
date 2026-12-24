@@ -5,10 +5,9 @@ Portfolio demo for a fictional bank. Read `REQUIREMENTS.md` before planning any 
 I work on this 8 hours a day. Build version 1 only. If a request goes beyond it, say so before starting.
 
 ## Language
-- Talk to me in simple Khmer: questions, plans, summaries and explanations. Keep technical terms in English.
 - Write code, comments, commit messages, the README and project docs in English.
 - `REQUIREMENTS.md` is the source of truth.
-- When a design or decision document is ready, give me a short Khmer summary before asking for approval.
+- When a design or decision document is ready, give me a short summary before asking for approval.
 
 ## Design source
 - Figma: https://www.figma.com/design/Kasn84UGMAXBduBBR8WVeq
