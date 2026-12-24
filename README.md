@@ -48,6 +48,12 @@ The API refuses to start as `payroll_migrator`.
 
 Tests use a separate database, `payroll_test`, which is emptied on every run.
 
+## Continuous integration
+
+GitHub Actions runs the type check, lint, tests and build on every pull request and on `main`.
+The tests use a new PostgreSQL database with random passwords, so CI needs no secrets.
+See [`ci.yml`](.github/workflows/ci.yml).
+
 ## Structure
 
 | Folder | Role |
