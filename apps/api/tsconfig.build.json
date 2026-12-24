@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  // Use the built JavaScript of packages/core, exactly as production does.
+  "compilerOptions": { "rootDir": "src", "outDir": "dist", "customConditions": [] },
+  "include": ["src"]
+}
