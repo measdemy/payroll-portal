@@ -35,7 +35,7 @@ const otherLanguage = computed(() =>
     </ElButton>
   </header>
   <p class="bg-notice px-8 py-2 text-sm">{{ t('app.notice') }}</p>
-  <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-8 py-8 outline-none">
+  <main id="main" tabindex="-1" class="mx-auto max-w-304 px-8 py-8 outline-none">
     <RouterView />
   </main>
 </template>
