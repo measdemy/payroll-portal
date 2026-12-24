@@ -1,0 +1,43 @@
+/* Design tokens from the "Payroll Portal" Figma file, approved 23 Dec 2026.
+   Move this file to apps/web/src/styles/tokens.css during setup.
+   Change values in Figma first, then here. */
+:root {
+  --color-bg-page: #f2f2f5;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #edf4f4;
+  --color-bg-header: #316064;
+  --color-bg-notice: #b8d7d5;
+  --color-bg-action: #316064;
+  --color-bg-danger: #9a2f1c;
+
+  --color-text-primary: #17292b;
+  --color-text-secondary: #4a5f62;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #d3e7e5;
+  --color-text-link: #316064;
+
+  --color-border-default: #d0dcdc;
+  --color-border-control: #4b908e;
+  --color-border-on-dark: #73c0b0;
+
+  --color-status-info-bg: #d6e6f5;
+  --color-status-info-text: #123f66;
+  --color-status-warning-bg: #fbe7c2;
+  --color-status-warning-row: #fff8ea;
+  --color-status-warning-text: #633c00;
+  --color-status-danger-bg: #f8e1dc;
+  --color-status-danger-row: #fdf0ed;
+  --color-status-danger-text: #7c2414;
+  --color-status-success-bg: #cfebe3;
+  --color-status-success-text: #1b4f45;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+}
