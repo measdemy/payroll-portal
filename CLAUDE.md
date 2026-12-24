@@ -20,7 +20,7 @@ I work on this 8 hours a day. Build version 1 only. If a request goes beyond it,
 - **Shared core (`packages/core`):** plain TypeScript and Zod for money, validation, status rules and API types
 - **Backend (`apps/api`):** Fastify, strict TypeScript, Zod, PostgreSQL
 - **Tests:** Vitest, Vue Test Utils, Playwright
-- **Tooling:** pnpm workspaces, Node 24, ESLint, Prettier, GitLab CI
+- **Tooling:** pnpm workspaces, Node 24, ESLint, Prettier, GitHub Actions
 
 Ask before adding any other dependency, and explain why it is needed.
 

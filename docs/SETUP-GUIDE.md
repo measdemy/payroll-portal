@@ -3,7 +3,7 @@
 Goal: a repository, Vue app, API, database, CI and public URL. No payroll features yet.
 
 ## Before you start
-Install Git, Node 24, pnpm, Docker Desktop and Claude Code. Create a GitLab account.
+Install Git, Node 24, pnpm, Docker Desktop and Claude Code. Create a GitHub account.
 
 Check them in the terminal:
 
@@ -76,12 +76,12 @@ Check: read the whole migration file. Interviewers may ask about this part.
 ## Prompt 4: CI
 
 ```text
-Add a GitLab CI pipeline that runs type check, lint, tests with
-PostgreSQL, and build on every merge request.
+Add a GitHub Actions workflow that runs type check, lint, tests with
+PostgreSQL, and build on every pull request.
 Explain each job to me in simple Khmer.
 ```
 
-Create the GitLab project and push to it yourself. Then open a test merge request that contains an error, to confirm that CI really blocks it.
+Create the GitHub repository and push to it yourself. Then open a test pull request that contains an error, to confirm that CI really blocks it.
 
 ## Prompt 5: First deployment
 
@@ -97,7 +97,7 @@ instructions. I will create the account and enter all secrets myself.
 
 ## Setup is done when
 - [ ] Someone else can run the app using only the README
-- [ ] CI passes, and blocks a merge request that contains an error
+- [ ] CI passes, and blocks a pull request that contains an error
 - [ ] All three database tests pass
 - [ ] The public URL opens over HTTPS and `/api/health` works
 - [ ] There are no secrets in Git
