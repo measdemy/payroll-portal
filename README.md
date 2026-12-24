@@ -7,12 +7,14 @@ All people, accounts and payments are fake. Never enter real data.
 
 ## Run it locally
 
-You need Node 24 and Git.
+You need Node 24, Git and Docker.
 
 ```bash
 corepack enable pnpm
 pnpm install
-cp .env.example .env
+pnpm env:create   # makes .env with random passwords
+pnpm db:up        # starts PostgreSQL in Docker
+pnpm db:migrate   # creates the tables
 pnpm dev
 ```
 
@@ -28,9 +30,18 @@ Open <http://localhost:5173>. The API runs on <http://127.0.0.1:3000/api/health>
 | `pnpm format` | Fix formatting |
 | `pnpm test` | Run all tests |
 | `pnpm build` | Build every package to JavaScript |
+| `pnpm db:up` / `pnpm db:down` | Start or stop PostgreSQL; stopping keeps the data |
+| `pnpm db:migrate` | Apply new migrations |
 | `pnpm start` | Run the production build on port 3000; needs `pnpm build` first |
 
 `pnpm start` does not read `.env`. Set `HOST`, `PORT` and `LOG_LEVEL` in the environment. Use `HOST=0.0.0.0` inside a container.
+
+## Database users
+
+| User | Used by | Rights |
+|---|---|---|
+| `payroll_migrator` | `pnpm db:migrate` | Owns every table |
+| `payroll_app` | The API | Owns nothing; can only read and add audit entries |
 
 ## Structure
 

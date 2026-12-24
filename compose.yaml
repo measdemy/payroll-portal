@@ -1,0 +1,32 @@
+# Local development only.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "pnpm env:create" first}
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?Run "pnpm env:create" first}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Run "pnpm env:create" first}
+    ports:
+      # Reachable only from this computer.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'pg_isready',
+          '--host',
+          '127.0.0.1',
+          '--username',
+          'postgres',
+          '--dbname',
+          'payroll',
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:

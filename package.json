@@ -13,7 +13,11 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "env:create": "node scripts/create-env.mjs",
+    "db:up": "docker compose up --detach --wait",
+    "db:down": "docker compose stop",
+    "db:migrate": "pnpm --filter @payroll/api migrate"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
