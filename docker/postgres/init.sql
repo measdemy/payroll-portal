@@ -12,3 +12,8 @@ CREATE ROLE payroll_app LOGIN PASSWORD :'app_password';
 CREATE DATABASE payroll OWNER payroll_migrator;
 REVOKE ALL ON DATABASE payroll FROM PUBLIC;
 GRANT CONNECT ON DATABASE payroll TO payroll_app;
+
+-- Emptied and rebuilt on every test run.
+CREATE DATABASE payroll_test OWNER payroll_migrator;
+REVOKE ALL ON DATABASE payroll_test FROM PUBLIC;
+GRANT CONNECT ON DATABASE payroll_test TO payroll_app;

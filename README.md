@@ -28,10 +28,11 @@ Open <http://localhost:5173>. The API runs on <http://127.0.0.1:3000/api/health>
 | `pnpm typecheck` | Check all types |
 | `pnpm lint` | Check code rules and formatting |
 | `pnpm format` | Fix formatting |
-| `pnpm test` | Run all tests |
+| `pnpm test` | Run all tests; needs `pnpm db:up` first |
 | `pnpm build` | Build every package to JavaScript |
 | `pnpm db:up` / `pnpm db:down` | Start or stop PostgreSQL; stopping keeps the data |
 | `pnpm db:migrate` | Apply new migrations |
+| `docker compose down --volumes` | Delete the local database, to start again from empty |
 | `pnpm start` | Run the production build on port 3000; needs `pnpm build` first |
 
 `pnpm start` does not read `.env`. Set `HOST`, `PORT` and `LOG_LEVEL` in the environment. Use `HOST=0.0.0.0` inside a container.
@@ -42,6 +43,8 @@ Open <http://localhost:5173>. The API runs on <http://127.0.0.1:3000/api/health>
 |---|---|---|
 | `payroll_migrator` | `pnpm db:migrate` | Owns every table |
 | `payroll_app` | The API | Owns nothing; can only read and add audit entries |
+
+Tests use a separate database, `payroll_test`, which is emptied on every run.
 
 ## Structure
 
