@@ -91,7 +91,120 @@ describe('new batches', () => {
   })
 })
 
+describe('submitting', () => {
+  it.each([
+    ['missing', null],
+    ['different', 125049n],
+  ])('is refused when the expected total is %s', async (_name, expectedTotal) => {
+    const id = await createDraft(company)
+    await expect(
+      app.query(`UPDATE batches SET status = 'submitted', expected_total = $2 WHERE id = $1`, [
+        id,
+        expectedTotal,
+      ]),
+    ).rejects.toMatchObject({ constraint: 'batches_control_total_matches' })
+  })
+})
+
+describe('one company', () => {
+  let other: Company
+  beforeAll(async () => {
+    other = await createCompany()
+  })
+
+  it('refuses a batch created by another company', async () => {
+    await expect(
+      insert(app, 'batches', { ...newBatch(company), created_by: other.maker }),
+    ).rejects.toMatchObject({ constraint: 'batches_created_by_same_company' })
+  })
+
+  it('refuses a decision by another company', async () => {
+    const id = await createDraft(company)
+    await app.query(submitSql, [id])
+    await expect(app.query(approveSql, [id, other.checker])).rejects.toMatchObject({
+      constraint: 'batches_decided_by_same_company',
+    })
+  })
+
+  it("refuses an audit entry about another company's batch", async () => {
+    const entry = newAuditEntry(other, await createDraft(company))
+    await expect(insert(app, 'audit_log', entry)).rejects.toMatchObject({
+      constraint: 'audit_log_batch_same_company',
+    })
+  })
+
+  it('refuses an audit entry by a person from another company', async () => {
+    const entry = newAuditEntry(company, await createDraft(company))
+    await expect(
+      insert(app, 'audit_log', { ...entry, actor_id: other.maker }),
+    ).rejects.toMatchObject({ constraint: 'audit_log_actor_same_company' })
+  })
+})
+
+describe('locked columns', () => {
+  it.each([
+    ['batch_items', 'amount', '1'],
+    ['batch_items', 'account_number', `'000100000001'`],
+    ['batch_items', 'idempotency_key', 'gen_random_uuid()'],
+    ['batches', 'created_by', 'gen_random_uuid()'],
+    ['batches', 'company_id', 'gen_random_uuid()'],
+    ['batches', 'currency', `'KHR'`],
+    ['batches', 'calculated_total', '1'],
+    ['batches', 'item_count', '2'],
+  ])('%s: the app cannot change %s', async (table, column, value) => {
+    await expect(
+      app.query(`UPDATE ${table} SET ${column} = ${value} WHERE id = gen_random_uuid()`),
+    ).rejects.toMatchObject(PERMISSION_DENIED)
+  })
+})
+
 describe('deciding', () => {
+  /** Sets the decision columns on a submitted batch. */
+  async function decide(set: string, reason: string | null = null) {
+    const id = await createDraft(company)
+    await app.query(submitSql, [id])
+    return app.query(
+      `UPDATE batches SET ${set}, rejection_reason = $2
+       FROM (SELECT $3::uuid AS id) AS checker WHERE batches.id = $1`,
+      [id, reason, company.checker],
+    )
+  }
+  const by = 'decided_by = checker.id, decided_at = now()'
+
+  it.each([
+    ['a decided batch with no checker', `status = 'processing'`, 'batches_decision_matches_status'],
+    ['a checker on an undecided batch', by, 'batches_decision_matches_status'],
+    [
+      'a checker with no decision time',
+      `status = 'processing', decided_by = checker.id`,
+      'batches_decision_complete',
+    ],
+  ])('refuses %s', async (_name, set, constraint) => {
+    await expect(decide(set)).rejects.toMatchObject({ constraint })
+  })
+
+  it('accepts a rejection with a reason', async () => {
+    await expect(decide(`status = 'rejected', ${by}`, 'Wrong month')).resolves.toMatchObject({
+      rowCount: 1,
+    })
+  })
+
+  it.each([
+    ['a rejection with no reason', 'rejected', null, 'batches_rejection_has_reason'],
+    ['an approval with a reason', 'processing', 'Why?', 'batches_rejection_has_reason'],
+    ['a blank reason', 'rejected', '   ', 'batches_rejection_reason_length'],
+    [
+      'a reason over 500 characters',
+      'rejected',
+      'x'.repeat(501),
+      'batches_rejection_reason_length',
+    ],
+  ])('refuses %s', async (_name, status, reason, constraint) => {
+    await expect(decide(`status = '${status}', ${by}`, reason)).rejects.toMatchObject({
+      constraint,
+    })
+  })
+
   it('refuses the creator, and accepts another person', async () => {
     const id = await createDraft(company)
     await app.query(submitSql, [id])

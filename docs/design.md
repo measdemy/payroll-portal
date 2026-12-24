@@ -98,6 +98,10 @@ Database rules, as a second line of defense:
 
 The database does not check roles or the order of status changes. The API must check both.
 
+To decide in the submit story: whether a trigger should also enforce the order of status changes. Without it, an API bug could move a submitted batch back to Draft and add items to it.
+
+When the API starts, it checks its own database user. It refuses to run as a user that owns the database or a table, or that could change audit entries.
+
 Amounts use `bigint` in PostgreSQL and TypeScript. JSON sends them as strings, for example `"125050"` for USD 1,250.50.
 
 ## 4. Status rules
@@ -232,6 +236,7 @@ For `0003`, the first pay call is saved in `mock_bank.attempts` but not in `mock
 | Paying a batch nobody approved | The worker takes only items whose batch is Processing | Worker test: a draft or submitted batch is never paid |
 | Items changed after the check | Items can be added only to a draft; submit recalculates the total and count | Database and API tests |
 | Stolen session | Secure, HTTP-only, SameSite cookie; only a hash is stored; 10-minute limit | Session test |
+| API running with too many database rights | The API refuses to start as the migration user | Startup test |
 | CSRF | SameSite cookie and a token header on every change | API test |
 | XSS from names in the file | Vue escaping, no `v-html`, content security policy | Browser test |
 | Dangerous upload | Size and row limits, strict parsing, file never stored | Upload test |

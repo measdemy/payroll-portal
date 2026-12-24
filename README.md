@@ -44,6 +44,8 @@ Open <http://localhost:5173>. The API runs on <http://127.0.0.1:3000/api/health>
 | `payroll_migrator` | `pnpm db:migrate` | Owns every table |
 | `payroll_app` | The API | Owns nothing; can only read and add audit entries |
 
+The API refuses to start as `payroll_migrator`.
+
 Tests use a separate database, `payroll_test`, which is emptied on every run.
 
 ## Structure
