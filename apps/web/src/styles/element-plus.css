@@ -1,0 +1,54 @@
+/* Element Plus settings mapped to our tokens. */
+:root {
+  --el-font-family: var(--font-family-base);
+  --el-border-radius-base: var(--radius-control);
+
+  --el-color-primary: var(--color-bg-action);
+  --el-color-primary-dark-2: var(--color-bg-action-active);
+  --el-color-primary-light-3: color-mix(in srgb, var(--color-bg-action) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--color-bg-action) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--color-bg-action) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--color-bg-action) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--color-bg-action) 10%, white);
+  --el-color-danger: var(--color-bg-danger);
+  --el-color-danger-dark-2: var(--color-bg-danger-active);
+
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-primary);
+  --el-text-color-secondary: var(--color-text-secondary);
+  --el-text-color-placeholder: var(--color-text-secondary);
+
+  --el-border-color: var(--color-border-control);
+  --el-border-color-hover: var(--color-border-control-hover);
+  --el-border-color-light: var(--color-border-default);
+  --el-border-color-lighter: var(--color-border-default);
+  --el-bg-color: var(--color-bg-surface);
+  --el-bg-color-page: var(--color-bg-page);
+}
+
+/* By default Element Plus lightens filled buttons on hover, which drops white text
+   below 4.5:1. It also uses a pale focus ring. Darken and strengthen them instead. */
+.el-button {
+  --el-button-outline-color: var(--color-focus-ring);
+  --el-button-hover-border-color: var(--color-border-control-hover);
+}
+
+.el-button--primary {
+  --el-button-hover-bg-color: var(--color-bg-action-hover);
+  --el-button-hover-border-color: var(--color-bg-action-hover);
+}
+
+.el-button--danger {
+  --el-button-hover-bg-color: var(--color-bg-danger-hover);
+  --el-button-hover-border-color: var(--color-bg-danger-hover);
+}
+
+.on-dark .el-button {
+  --el-button-bg-color: var(--color-bg-header);
+  --el-button-text-color: var(--color-text-on-dark);
+  --el-button-border-color: var(--color-border-on-dark);
+  --el-button-hover-bg-color: var(--color-bg-header-hover);
+  --el-button-hover-text-color: var(--color-text-on-dark);
+  --el-button-hover-border-color: var(--color-text-on-dark);
+  --el-button-active-border-color: var(--color-text-on-dark);
+}

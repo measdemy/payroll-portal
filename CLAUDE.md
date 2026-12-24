@@ -12,7 +12,7 @@ I work on this 8 hours a day. Build version 1 only. If a request goes beyond it,
 
 ## Design source
 - Figma: https://www.figma.com/design/Kasn84UGMAXBduBBR8WVeq
-- Use the tokens in `docs/tokens.css` (later `apps/web/src/styles/tokens.css`). Never hardcode a color in a component.
+- Use the tokens in `apps/web/src/styles/tokens.css`. Never hardcode a color in a component.
 - If Figma and `docs/design.md` disagree, ask me.
 
 ## Stack

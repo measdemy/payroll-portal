@@ -1,5 +1,4 @@
 /* Design tokens from the "Payroll Portal" Figma file, approved 23 Dec 2026.
-   Move this file to apps/web/src/styles/tokens.css during setup.
    Change values in Figma first, then here. */
 :root {
   --color-bg-page: #f2f2f5;
@@ -40,4 +39,18 @@
 
   --radius-control: 6px;
   --radius-card: 10px;
+
+  /* Not in Figma: derived in code from the colors above.
+     contrast.test.ts checks them against WCAG 2.2 AA. */
+  --font-family-base: 'Kantumruy Pro', system-ui, sans-serif;
+
+  --color-bg-action-hover: color-mix(in srgb, var(--color-bg-action) 85%, black);
+  --color-bg-action-active: color-mix(in srgb, var(--color-bg-action) 70%, black);
+  --color-bg-danger-hover: color-mix(in srgb, var(--color-bg-danger) 85%, black);
+  --color-bg-danger-active: color-mix(in srgb, var(--color-bg-danger) 70%, black);
+  --color-bg-header-hover: color-mix(in srgb, var(--color-bg-header) 85%, black);
+  --color-text-link-hover: color-mix(in srgb, var(--color-text-link) 85%, black);
+  --color-border-control-hover: color-mix(in srgb, var(--color-border-control) 80%, black);
+  --color-focus-ring: var(--color-bg-action);
+  --color-focus-ring-on-dark: var(--color-text-on-dark);
 }

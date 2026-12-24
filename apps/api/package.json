@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/static": "^11.0.0",
     "@payroll/core": "workspace:*",
     "fastify": "^5.12.10",
     "zod": "catalog:"

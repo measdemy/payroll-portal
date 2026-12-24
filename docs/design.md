@@ -50,7 +50,7 @@ Rules for every screen:
 - Approve asks for confirmation and shows the total, currency and number of people.
 
 ### Visual design
-The Figma file is the source for layout, components and color. `docs/tokens.css` holds the same values for code.
+The Figma file is the source for layout, components and color. `apps/web/src/styles/tokens.css` holds the same values for code.
 
 - Font: Kantumruy Pro, for both Khmer and English.
 - Main color: `#316064`. White text on it has 7.03:1 contrast.

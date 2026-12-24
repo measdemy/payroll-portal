@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "Demo Bank Payroll",
+    "notice": "Demo only. People, accounts and payments are simulated.",
+    "skipToContent": "Skip to main content",
+    "mainNavigation": "Main"
+  },
+  "batches": {
+    "title": "Batches",
+    "empty": "There are no batches yet."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backToBatches": "Go to batches"
+  }
+}

@@ -20,7 +20,8 @@ Send one prompt at a time. Review the result and commit before moving to the nex
 ## Prompt 1: Review the plan
 
 ```text
-Read CLAUDE.md, REQUIREMENTS.md, docs/design.md and docs/tokens.css.
+Read CLAUDE.md, REQUIREMENTS.md, docs/design.md and
+apps/web/src/styles/tokens.css.
 The requirements and design are approved. We are starting setup.
 
 Don't write code yet. Give me:
