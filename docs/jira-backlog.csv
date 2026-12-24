@@ -21,10 +21,10 @@ Acceptance criteria:
 - Each file gives the choice, the alternative and the reason
 
 Reference: design.md section 8",High,sprint-0,2
-103,1,Task,"Set up repository, CI and database","Create the pnpm workspace with web, api and core, and check every change in GitLab CI.
+103,1,Task,"Set up repository, CI and database","Create the pnpm workspace with web, api and core, and check every change in GitHub Actions.
 
 Acceptance criteria:
-- Type check, lint and tests run on every merge request
+- Type check, lint and tests run on every pull request
 - A new developer can start the app using only the README
 - packages/core cannot import a frontend framework
 

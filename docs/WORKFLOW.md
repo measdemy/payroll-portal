@@ -36,12 +36,12 @@ Figma file: https://www.figma.com/design/Kasn84UGMAXBduBBR8WVeq
 
 ## Steps
 1. **Read** the Jira story, the matching design rules and the screen image.
-2. **Plan** in simple Khmer: what you will change, the tests, the risks and anything unclear. Wait for my approval.
+2. **Plan:** what you will change, the tests, the risks and anything unclear. Wait for my approval.
 3. **Start:** create a branch named `<KEY>-<short-name>` and move the Jira story to In Progress.
 4. **Build** in this order: rules in `packages/core`, then the API, then the Vue screen. Write tests with each part.
 5. **Check:** run type check, lint, tests and build. Open the screen and compare it with the image. Show me the real results.
-6. **Explain** in simple Khmer: what changed, the trade-offs, and three questions an interviewer might ask.
-7. **Review:** move the Jira story to In Review and prepare the merge request text, with each acceptance criterion and its proof.
+6. **Explain:** what changed, the trade-offs, and three questions an interviewer might ask.
+7. **Review:** move the Jira story to In Review and prepare the pull request text, with each acceptance criterion and its proof.
 
 ## Only I do these
 - Approve the plan

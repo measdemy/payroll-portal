@@ -1,0 +1,48 @@
+@layer theme, base, element-plus, components, utilities;
+
+@import 'tailwindcss';
+@import '@fontsource/kantumruy-pro/400.css';
+@import '@fontsource/kantumruy-pro/600.css';
+@import '@fontsource/kantumruy-pro/700.css';
+@import 'element-plus/theme-chalk/base.css' layer(element-plus);
+@import 'element-plus/theme-chalk/el-button.css' layer(element-plus);
+@import './tokens.css';
+@import './element-plus.css';
+
+/* Tailwind color classes exist only for our tokens. */
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--color-bg-page);
+  --color-surface: var(--color-bg-surface);
+  --color-subtle: var(--color-bg-subtle);
+  --color-header: var(--color-bg-header);
+  --color-notice: var(--color-bg-notice);
+  --color-primary: var(--color-text-primary);
+  --color-secondary: var(--color-text-secondary);
+  --color-on-dark: var(--color-text-on-dark);
+  --color-link: var(--color-text-link);
+  --color-link-hover: var(--color-text-link-hover);
+  --color-default: var(--color-border-default);
+
+  --font-sans: var(--font-family-base);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+}
+
+@layer base {
+  body {
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* The normal ring is invisible on the dark header, so use the light one there. */
+  .on-dark {
+    --color-focus-ring: var(--color-focus-ring-on-dark);
+  }
+}

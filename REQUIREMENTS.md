@@ -140,7 +140,7 @@ Any other change is refused by the server. A rejected batch stays closed; the ma
 | Data and language | Axios, Zod, i18next | Not tied to one framework |
 | Tests | Vitest, Vue Test Utils, Playwright | Covers rules, components and full user flows |
 | Backend | Small Fastify API with PostgreSQL | Rules must be enforced on a server, not only in Vue |
-| Tooling | pnpm, Node 24, GitLab CI | One repository for web, API and shared code, checked on every change |
+| Tooling | pnpm, Node 24, GitHub Actions | One repository for web, API and shared code, checked on every change |
 
 ## 7. Approve before design
 
