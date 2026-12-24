@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // No DOM library: browser APIs are type errors here.
+  "compilerOptions": { "lib": ["ES2024"] },
+  "include": ["src"]
+}
