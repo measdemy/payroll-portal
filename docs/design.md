@@ -86,7 +86,17 @@ Database rules, as a second line of defense:
 - One employee appears once per batch: unique (`batch_id`, `employee_id`).
 - `amount > 0`.
 - `decided_by` can never equal `created_by`.
-- The app's database user can only read and insert into `audit_log`.
+- The app's database user owns no table. It can only read and insert into `audit_log`.
+- The app cannot set an audit entry's `id` or `created_at`.
+- Every new batch starts as a draft: the app cannot set `status`, `expected_total`, the decision columns or `created_at` when it inserts a batch.
+- Every new item starts as pending: the app cannot set `status`, `idempotency_key` or `updated_at` when it inserts an item.
+- A batch's creator, company, currency and calculated total can never change. Nor can an item's amount, account number or idempotency key.
+- Items can be added only while their batch is a draft. A trigger locks the batch row, so an insert cannot race with a submit.
+- A batch cannot leave Draft, except to Cancelled, unless `expected_total` equals `calculated_total`.
+- A batch has `decided_by` and `decided_at` exactly when it has been decided, and `rejection_reason` exactly when it is rejected.
+- A batch, its creator, its checker and its audit entries all belong to one company.
+
+The database does not check roles or the order of status changes. The API must check both.
 
 Amounts use `bigint` in PostgreSQL and TypeScript. JSON sends them as strings, for example `"125050"` for USD 1,250.50.
 
@@ -122,9 +132,16 @@ stateDiagram-v2
 
 Each batch or item status change is saved with one audit entry in the same transaction.
 
+### Submitting safely
+Submit does all of this in one transaction:
+1. Lock the batch row, and check that it is still a draft.
+2. In a separate query after the lock, recalculate the total and the item count from `batch_items`. A query that started before the lock could miss an item that was just added.
+3. Refuse if they differ from `calculated_total`, `item_count` or the maker's expected total.
+4. Save the new status and its audit entry.
+
 ### Preventing double payment
 1. Each item gets one idempotency key when it is created. It never changes.
-2. The worker saves "Sending" before it calls the bank.
+2. The worker takes only items whose batch is Processing, and saves "Sending" before it calls the bank.
 3. If the server stops during a call, items left in "Sending" for over 1 minute become "Unknown", not "Pending".
 4. If the bank already paid that key, it returns the original result and does not pay again.
 5. The simulated bank allows a new attempt with the same key only when the earlier attempt failed. Real banks can differ, so a real integration must check this.
@@ -212,6 +229,8 @@ For `0003`, the first pay call is saved in `mock_bank.attempts` but not in `mock
 | Calling actions without permission | Role and creator checks in the API | AT-1, AT-2, AT-9 |
 | Paying twice | Fixed idempotency key and unique constraint | AT-3, AT-6 |
 | Two decisions | Conditional update | AT-4 |
+| Paying a batch nobody approved | The worker takes only items whose batch is Processing | Worker test: a draft or submitted batch is never paid |
+| Items changed after the check | Items can be added only to a draft; submit recalculates the total and count | Database and API tests |
 | Stolen session | Secure, HTTP-only, SameSite cookie; only a hash is stored; 10-minute limit | Session test |
 | CSRF | SameSite cookie and a token header on every change | API test |
 | XSS from names in the file | Vue escaping, no `v-html`, content security policy | Browser test |

@@ -136,6 +136,31 @@ CREATE TABLE batch_items (
     CHECK (status IN ('pending', 'sending', 'paid', 'failed', 'unknown'))
 );
 
+-- Items can be added only while their batch is a draft. The lock makes an insert wait
+-- for a submit that is in progress, and a submit wait for an insert, so an item can
+-- never slip into a batch that has just been submitted.
+CREATE FUNCTION require_draft_batch() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  batch_status text;
+BEGIN
+  SELECT status INTO batch_status
+  FROM public.batches
+  WHERE id = NEW.batch_id
+  FOR NO KEY UPDATE;
+
+  IF batch_status IS DISTINCT FROM 'draft' THEN
+    RAISE EXCEPTION 'Items can be added only to a draft batch'
+      USING ERRCODE = 'check_violation', CONSTRAINT = 'batch_items_batch_is_draft';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER batch_items_batch_is_draft
+  BEFORE INSERT ON batch_items
+  FOR EACH ROW EXECUTE FUNCTION require_draft_batch();
+
 -- Lets the payment worker find its work without scanning finished items.
 CREATE INDEX batch_items_open_idx ON batch_items (updated_at)
   WHERE status IN ('pending', 'sending');
@@ -219,17 +244,27 @@ GRANT SELECT ON companies, users, user_roles TO payroll_app;
 GRANT SELECT, INSERT, DELETE ON sessions TO payroll_app;
 GRANT UPDATE (last_active_at) ON sessions TO payroll_app;
 
--- Who created a batch, its company, currency and calculated total can never change.
-GRANT SELECT, INSERT ON batches TO payroll_app;
+-- Every new batch starts as a draft: the app cannot set the status or decision columns
+-- on insert. Who created a batch, its company, currency and calculated total never change.
+GRANT SELECT ON batches TO payroll_app;
+GRANT INSERT (id, company_id, created_by, reference, currency, calculated_total, item_count)
+  ON batches TO payroll_app;
 GRANT UPDATE (status, expected_total, decided_by, decided_at, rejection_reason)
   ON batches TO payroll_app;
 
--- An item's amount, account number and idempotency key can never change.
-GRANT SELECT, INSERT ON batch_items TO payroll_app;
+-- Every new item starts as pending, with a key made by the database. Its amount, account
+-- number and idempotency key can never change.
+GRANT SELECT ON batch_items TO payroll_app;
+GRANT INSERT (id, batch_id, row_number, employee_id, employee_name, account_number, amount)
+  ON batch_items TO payroll_app;
 GRANT UPDATE (status, updated_at) ON batch_items TO payroll_app;
 
--- Audit entries can only be added.
-GRANT SELECT, INSERT ON audit_log TO payroll_app;
+-- Audit entries can only be added. The database sets id and created_at, so the app cannot
+-- choose an entry's position or time.
+GRANT SELECT ON audit_log TO payroll_app;
+GRANT INSERT (company_id, actor_id, action, entity_type, entity_id, batch_id,
+              from_status, to_status, details)
+  ON audit_log TO payroll_app;
 
 GRANT SELECT, INSERT ON mock_bank.payments TO payroll_app;
 GRANT UPDATE (result) ON mock_bank.payments TO payroll_app;
