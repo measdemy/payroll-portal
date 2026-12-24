@@ -1,0 +1,5 @@
+dist
+pnpm-lock.yaml
+# Hand-formatted documents
+*.md
+docs

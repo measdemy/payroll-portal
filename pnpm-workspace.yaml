@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Versions shared by more than one package.
+catalog:
+  # typescript-eslint does not support TypeScript 6.1 or later yet.
+  typescript: ~6.0.3
+  '@types/node': ^24.19.5
+  zod: ^4.6.7
